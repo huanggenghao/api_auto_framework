@@ -10,8 +10,7 @@ import warnings
 from case import login
 from case.login import Jenkins
 from common.logger import Log
-from ddt import ddt,data,unpack
-
+from ddt import ddt, data, unpack, file_data
 
 
 @ddt
@@ -29,7 +28,7 @@ class Test(unittest.TestCase):
         r2 = jk.RtcRelase()
         t = self.jenkins.RtcRelase()
         self.log.info("先释放当前麦克风")
-        self.log.info("判断是否登录成功")
+        self.log.info("判断是否抢麦成功")
         self.assertEqual(r2, "成功")  # 拿结果断言
         self.log.info("--------------end-------------")
 
@@ -49,6 +48,14 @@ class Test(unittest.TestCase):
         print(name, age, addr)
         # peter 18 chengdu
         # lily 19 chengdu
+    @file_data("./data/config.json")
+    def test_10(self,**testdata):# **testdata：将提取到的数据存放在空字典testdata中
+        # 再从字典testdata中单独提取参数
+        name = testdata['name']
+        age = testdata['age']
+        addr = testdata['addr']
+        print(name, age, addr)
+
 
 
 
