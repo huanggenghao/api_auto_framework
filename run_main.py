@@ -34,7 +34,7 @@ def run_case(all_case, reportName="report"):
     report_abspath = os.path.join(report_path, now + "result.html")
     print("test report path:%s" % report_abspath)
     fp = open(report_abspath, "wb")
-    runner = HTMLTestRunner.HTMLTestRunner(stream=fp, title="自动化测试报告", description="用例执行情况")
+    runner = HTMLTestRunner.HTMLTestRunner(stream=fp, title="Pro search自动化测试报告demo", description="用例执行情况")
     # 调用add_case函数fanhuiozh
     runner.run(all_case)
     fp.close()
@@ -57,7 +57,7 @@ def send_email(sender, psw, receiver, smtpserver, report_file, port):
     # 定义邮件内容
     msg = MIMEMultipart()
     body = MIMEText(mail_body, _subtype="html", _charset="utf-8")
-    msg["Subject"] = "测试报告"
+    msg["Subject"] = "Pro search自动化测试报告demo"
     msg["from"] = sender
     msg["to"] = receiver
     msg.attach(body)

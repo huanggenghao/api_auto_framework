@@ -26,10 +26,10 @@ class Test(unittest.TestCase):
         self.log.info("--------------start-------------")
         jk = Jenkins(self)
         r2 = jk.RtcRelase()
-        t = self.jenkins.RtcRelase()
+        # t = self.jenkins.RtcRelase()
         self.log.info("先释放当前麦克风")
         self.log.info("判断是否抢麦成功")
-        self.assertEqual(r2, "成功")  # 拿结果断言
+        self.assertEqual(r2, "成功",msg='释放麦克风接口成功')  # 拿结果断言
         self.log.info("--------------end-------------")
 
     def test_02_uploadImage(self):
@@ -40,6 +40,13 @@ class Test(unittest.TestCase):
              print("id符合所需")
         else:
              print("id非我们所需")
+
+    def test_03_countUnreadNotifications(self):
+        '''获取通知中心测试用例'''
+        jk2 = Jenkins(self)
+        result = jk2.check_countUnreadNotifications()
+        print(result)
+
 
     @data({"name": "peter", "age": 18, "addr": "chengdu"}, {"name": "lily", "age": 19, "addr": "chengdu"})
     @unpack

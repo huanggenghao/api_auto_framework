@@ -1,0 +1,17 @@
+{
+
+"url": "https://portal-qa.fano.ai/callinter-crud/graphql",
+
+"method": "POST",
+"casedata":
+
+[
+
+[{"caseNo": "01"},{"caseName": "正常查询名称11"},{"reqParam": {"operationName":"ViewerQuery","variables":{},"query":"query ViewerQuery {\n  viewer {\n    id\n    username\n    roles\n    groups\n    isAdmin\n    zoneinfo\n    settings {\n      udfToNameMap\n      voiceprintUdfToNameMap\n      displayedUdfWithOrder\n      __typename\n    }\n    __typename\n  }\n}\n"}}],
+
+[{"caseNo": "02"},{"caseName": "正常查询子文件夹"},{"reqParam": {}}],
+
+[{"caseNo": "03"},{"caseName": "正常查询xxx"},{"reqParam": {}}]
+
+]
+}
