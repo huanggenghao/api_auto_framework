@@ -1,0 +1,92 @@
+import requests
+
+from config.read_json_file import read_json_file, readyamlPath
+
+def register_code_fail():
+    register_url = read_json_file(readyamlPath)['register_url']
+
+    body = read_json_file(readyamlPath)['casedata'][3][2]['reqParam']
+
+    response = requests.post(url=register_url, json=body)
+
+    if response.json()['code'] == 40024:
+
+        return response.json()['code']
+    else:
+
+        return f'The code did not meet expectations{response.status_code}'
+
+    # print(response.json()['code'])
+
+def register_code_null():
+    register_url = read_json_file(readyamlPath)['register_url']
+
+    body = read_json_file(readyamlPath)['casedata'][4][2]['reqParam']
+
+    response = requests.post(url=register_url, json=body)
+
+    if response.json()['code'] == 10010:
+
+        return response.json()['code']
+    else:
+
+        return f'Code cannot be empty{response.status_code}'
+
+def register_phone_repeat():
+    code_url = read_json_file(readyamlPath)['code_url']
+
+    body = read_json_file(readyamlPath)['casedata'][5][2]['reqParam']
+
+    response = requests.post(url=code_url, json=body)
+
+    if response.json()['code'] == 40030:
+
+        return response.json()['code']
+    else:
+
+        return f'结果不符合预期{response.status_code}'
+
+def register_check_phone():
+    register_url = read_json_file(readyamlPath)['code_url']
+
+    body = read_json_file(readyamlPath)['casedata'][6][2]['reqParam']
+
+    response = requests.post(url=register_url, json=body)
+
+    if response.json()['code'] == 40030:
+
+        return response.json()['code']
+    else:
+
+        return f'结果不符合预期{response.status_code}'
+
+def repeat_code():
+
+
+    register_url = read_json_file(readyamlPath)['code_url']
+
+    body = read_json_file(readyamlPath)['casedata'][7][2]['reqParam']
+
+    response = requests.post(url=register_url, json=body)
+
+    if response.json()['code'] == 40032:
+
+        return response.json()['code']
+    else:
+
+        return f'获取验证码时间不符合限制1分钟{response.status_code}'
+    # print(response.json())
+    #
+    # print(response.json()['code'])
+
+
+
+
+
+
+if __name__ == "__main__":
+    # code_fail = register_code_fail()
+    # code_null = register_code_null()
+    # phone_repeat = register_phone_repeat()
+    # check_phone = register_check_phone()
+    get_code = repeat_code()

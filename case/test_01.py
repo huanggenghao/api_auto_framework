@@ -1,72 +1,119 @@
 # -*- coding: utf-8 -*-            
 # @Author : ben
-# @Time : 2023/11/6 10:32
+# @Time : 2024/7/23 10:32
 
 # 3.导入模块
 import unittest
 import requests
 import warnings
 
-from case import login
+from ddt import ddt
+
 from case.login import Jenkins
+from case.register import register_code_fail, register_code_null, register_phone_repeat, repeat_code
 from common.logger import Log
-from ddt import ddt, data, unpack, file_data
 
 
-@ddt
-class Test(unittest.TestCase):
+class TestJenkins(unittest.TestCase):
     log = Log()
+
     def setUp(self):
         warnings.simplefilter("ignore", ResourceWarning)
         s = requests.session()
         self.jenkins = Jenkins(s)
 
-    def test_01_rtcRelease(self):
-        '''释放抢麦测试用例'''
+    def test_check_login_passage_error(self):
+        '''验证错误的密码登陆'''
+        self.log.info("--------------start-------------")
+        try:
+            r2 = self.jenkins.check_login_passage_error()
+            # print(type(r2))
+            self.log.info("先输入手机号码")
+            self.log.info("再输入错误密码")
+            self.assertEqual(str(r2), "20006", msg='错误密码测试用例不通过')
+        except Exception as E:
+            self.fail(f"Test failed: {E}")
+        finally:
+            self.log.info("--------------end-------------")
+
+    def test_check_login_passage_null(self):
+        '''验证空密码登陆'''
         self.log.info("--------------start-------------")
         jk = Jenkins(self)
-        r2 = jk.RtcRelase()
-        # t = self.jenkins.RtcRelase()
-        self.log.info("先释放当前麦克风")
-        self.log.info("判断是否抢麦成功")
-        self.assertEqual(r2, "成功",msg='释放麦克风接口成功')  # 拿结果断言
+        r2 = jk.check_login_passage_null()
+        self.log.info("先输入手机号码")
+        self.log.info("再输入空密码")
+        self.assertEqual(str(r2), "10010",msg='空密码测试用例不通过')  # 拿结果断言
         self.log.info("--------------end-------------")
 
-    def test_02_uploadImage(self):
-        '''上传图片测试用例'''
-        jk1 = Jenkins(self)
-        result = jk1.uploadImage()
-        if u"ss" == result:
-             print("id符合所需")
-        else:
-             print("id非我们所需")
 
-    def test_03_countUnreadNotifications(self):
-        '''获取通知中心测试用例'''
-        jk2 = Jenkins(self)
-        result = jk2.check_countUnreadNotifications()
-        print(result)
+    def test_check_login_passage_exist(self):
+        '''验证未注册手机号码登陆'''
+        self.log.info("--------------start-------------")
+        jk = Jenkins(self)
+        r2 = jk.check_login_passage_exist()
+        self.log.info("先输入未注册手机号码")
+        self.log.info("再输入正确密码")
+        self.assertEqual(str(r2), "40008",msg='未注册手机号码测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
 
-
-    @data({"name": "peter", "age": 18, "addr": "chengdu"}, {"name": "lily", "age": 19, "addr": "chengdu"})
-    @unpack
-    # @unpac拆分，相当于把数据的最外层结构去掉，data装饰器传过来的数据进行拆分++++++++++++++++++++++++++++++++++++++
-    def test_07(self, name, age, addr):
-        print(name, age, addr)
-        # peter 18 chengdu
-        # lily 19 chengdu
-    @file_data("./data/config.json")
-    def test_10(self,**testdata):# **testdata：将提取到的数据存放在空字典testdata中
-        # 再从字典testdata中单独提取参数
-        name = testdata['name']
-        age = testdata['age']
-        addr = testdata['addr']
-        print(name, age, addr)
+    def test_register_code_fail(self):
+        '''错误验证码注册账号'''
+        self.log.info("--------------start-------------")
+        r2 = register_code_fail()
+        self.log.info("先输入正确的手机号码")
+        self.log.info("输入错误的验证码")
+        self.log.info("点击注册按钮")
+        self.assertEqual(str(r2), "40024",msg='错误验证码注册账号测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
 
 
+    def test_register_code_null(self):
+        '''验证未注册手机号码登陆'''
+        self.log.info("--------------start-------------")
+        r2 = register_code_null()
+        self.log.info("先输入未注册手机号码")
+        self.log.info("不输入验证码")
+        self.log.info("点击注册按钮")
+        self.assertEqual(str(r2), "10010",msg='未注册手机号码测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_register_phone_repeat(self):
+        '''验证重复手机号码进行注册'''
+        self.log.info("--------------start-------------")
+        r2 = register_phone_repeat()
+        self.log.info("先输入已注册手机号码")
+        self.log.info("点击获取验证码按钮")
+        self.assertEqual(str(r2), "40030",msg='重复手机号码进行注册测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_register_phone_repeat(self):
+        '''验证手机号码格式'''
+        self.log.info("--------------start-------------")
+        r2 = register_phone_repeat()
+        self.log.info("先输入不符合规则手机号码")
+        self.log.info("点击获取验证码按钮")
+        self.assertEqual(str(r2), "40030",msg='手机号码格式测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+
+    def test_repeat_code(self):
+        '''重复'''
+        self.log.info("--------------start-------------")
+        r2 = repeat_code()
+        r2 = repeat_code()
+        self.log.info("先输入符合规则手机号码")
+        self.log.info("点击获取验证码按钮")
+        self.log.info("再次获取验证码按钮")
+        self.assertEqual(str(r2), "40032",msg='手机号码格式测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
 
 
 
-# if __name__ == "__main__":
-#     unittest.main()
+
+
+
+
+if __name__ == "__main__":
+    unittest.main()
 

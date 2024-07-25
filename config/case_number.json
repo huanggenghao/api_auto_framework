@@ -1,17 +1,71 @@
 {
 
-"url": "https://portal-qa.fano.ai/callinter-crud/graphql",
+"login_url": "https://dpt-cn-dev.ugreeniot.com/app/user/login",
+
+"register_url":"https://dpt-cn-dev.ugreeniot.com/app/user/register",
+
+ "code_url":"https://dpt-cn-dev.ugreeniot.com/app/code/get",
 
 "method": "POST",
 "casedata":
 
 [
 
-[{"caseNo": "01"},{"caseName": "正常查询名称11"},{"reqParam": {"operationName":"ViewerQuery","variables":{},"query":"query ViewerQuery {\n  viewer {\n    id\n    username\n    roles\n    groups\n    isAdmin\n    zoneinfo\n    settings {\n      udfToNameMap\n      voiceprintUdfToNameMap\n      displayedUdfWithOrder\n      __typename\n    }\n    __typename\n  }\n}\n"}}],
+[{"caseNo": "01"},{"caseName": "正确手机号码和错误密码登陆"},{"reqParam": {
+      "account": "13570368266",
+      "password": "abcd12345",
+      "merchantId":"100000000000000000",
+      "phoneCode": "86"
+}}],
 
-[{"caseNo": "02"},{"caseName": "正常查询子文件夹"},{"reqParam": {}}],
+[{"caseNo": "02"},{"caseName": "正确手机号码和空密码登陆"},{"reqParam": {
+      "account": "13570368266",
+      "password": "",
+      "merchantId":"100000000000000000",
+      "phoneCode": "86"
+}}],
 
-[{"caseNo": "03"},{"caseName": "正常查询xxx"},{"reqParam": {}}]
+[{"caseNo": "03"},{"caseName": "未注册手机号码和密码登陆"},{"reqParam": {
+      "account": "13417156637",
+      "password": "abcd12345",
+      "merchantId":"100000000000000000",
+      "phoneCode": "86"
+}}],
 
+
+[{"caseNo": "04"},{"caseName": "错误验证码注册"},{"reqParam": {
+      "account": "13417156637",
+      "password": "abcd12345",
+      "merchantId":"100000000000000000",
+      "phoneCode": "86",
+      "code": "123456"
+}}],
+ [{"caseNo": "05"},{"caseName": "错误验证码注册"},{"reqParam": {
+      "account": "13417156637",
+      "password": "abcd12345",
+      "merchantId":"100000000000000000",
+      "phoneCode": "86",
+      "code": ""
+}}],
+ [{"caseNo": "06"},{"caseName": "已注册的手机号码重新注册"},{"reqParam": {
+      "type": "REGISTER",
+    "account": "13570368266",
+    "lang":"zh_CN",
+   "merchantId": "100000000000000000"
+}}],
+
+ [{"caseNo": "07"},{"caseName": "手机号码格式校验获取验证码"},{"reqParam": {
+      "type": "REGISTER",
+    "account": "11111111111",
+    "lang":"zh_CN",
+   "merchantId": "100000000000000000"
+}}],
+
+  [{"caseNo": "08"},{"caseName": "手机重复获取验证码"},{"reqParam": {
+      "type": "REGISTER",
+    "account": "13417156637",
+    "lang":"zh_CN",
+   "merchantId": "100000000000000000"
+}}]
 ]
 }
