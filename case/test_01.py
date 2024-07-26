@@ -10,7 +10,9 @@ import warnings
 from ddt import ddt
 
 from case.login import Jenkins
-from case.register import register_code_fail, register_code_null, register_phone_repeat, repeat_code
+from case.register import register_code_fail, register_code_null, register_phone_repeat, repeat_code, \
+    Jp_register_code_fail, Jp_get_email_code, Jp_email_repeat, Jp_email_maxtime, email_repeat_code, \
+    email_pwd_reset_isregister
 from common.logger import Log
 
 
@@ -58,7 +60,7 @@ class TestJenkins(unittest.TestCase):
         self.log.info("--------------end-------------")
 
     def test_register_code_fail(self):
-        '''错误验证码注册账号'''
+        '''错误验证码注册手机账号'''
         self.log.info("--------------start-------------")
         r2 = register_code_fail()
         self.log.info("先输入正确的手机号码")
@@ -98,14 +100,100 @@ class TestJenkins(unittest.TestCase):
 
 
     def test_repeat_code(self):
-        '''重复'''
+        '''重复获取手机验证码'''
         self.log.info("--------------start-------------")
         r2 = repeat_code()
         r2 = repeat_code()
         self.log.info("先输入符合规则手机号码")
         self.log.info("点击获取验证码按钮")
         self.log.info("再次获取验证码按钮")
-        self.assertEqual(str(r2), "40032",msg='手机号码格式测试用例不通过')  # 拿结果断言
+        self.assertEqual(str(r2), "40032",msg='重复获取手机验证码测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+
+
+    def test_check_login_passage_success(self):
+        '''日本服务器邮箱登陆'''
+        self.log.info("--------------start-------------")
+        jk = Jenkins(self)
+        r2 = jk.check_login_passage_success()
+        self.log.info("先输入符合规则邮箱")
+        self.log.info("输入正确的密码")
+        self.log.info("点击登陆按钮")
+        self.assertEqual(str(r2), "0",msg='日本邮箱登陆测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+
+    def test_exchange_country_list(self):
+        '''切换日本服务器'''
+        self.log.info("--------------start-------------")
+        jk = Jenkins(self)
+        r2 = jk.exchange_country_list()
+        self.log.info("进入国家列表/地区界面")
+        self.log.info("输入日本")
+        self.log.info("点击搜索按钮")
+        self.assertEqual(r2, "日本",msg='切换日本节点测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_Jp_register_code_fail(self):
+        '''错误验证码注册邮箱账号'''
+        self.log.info("--------------start-------------")
+        r2 = Jp_register_code_fail()
+        self.log.info("先输入未注册的邮箱")
+        self.log.info("输入错误的验证码")
+        self.log.info("输入两次一致的密码")
+        self.log.info("点击完成注册按钮")
+        self.assertEqual(str(r2), "40024", msg='错误验证码注册账号测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_Jp_get_email_code(self):
+        '''验证正常获取邮箱验证码'''
+        self.log.info("--------------start-------------")
+        r2 = Jp_get_email_code()
+        self.log.info("先输入未注册的邮箱")
+        self.log.info("点击获取验证码按钮")
+        self.assertEqual(r2, "Success！", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+
+    def test_Jp_email_repeat(self):
+        '''验证已注册邮箱重新去注册'''
+        self.log.info("--------------start-------------")
+        r2 = Jp_email_repeat()
+        self.log.info("先输入已注册的邮箱")
+        self.log.info("点击获取验证码按钮")
+        self.assertEqual(str(r2), "40030", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+
+    def test_Jp_email_maxtime(self):
+        '''验证请求验证码已达上限'''
+        self.log.info("--------------start-------------")
+        r2 = Jp_email_maxtime()
+        self.log.info("先输入未注册的邮箱")
+        self.log.info("第5次点击获取验证码按钮")
+        self.assertEqual(str(r2), "40045", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_email_repeat_code(self):
+        '''重复获取邮箱验证码'''
+        self.log.info("--------------start-------------")
+        r2 = email_repeat_code()
+        r2 = email_repeat_code()
+        self.log.info("先输入符合规则邮箱")
+        self.log.info("点击获取验证码按钮")
+        self.log.info("再次获取验证码按钮")
+        self.assertEqual(str(r2), "40032",msg='重复获取邮箱验证码测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_email_pwd_reset_isregister(self):
+        '''重复获取邮箱验证码'''
+        self.log.info("--------------start-------------")
+        r2 = email_pwd_reset_isregister()
+        self.log.info("先进入重置密码界面")
+        self.log.info("输入未注册的邮箱")
+        self.log.info("点击获取验证码按钮")
+        self.assertEqual(str(r2), "40008",msg='测试用例不通过')  # 拿结果断言
         self.log.info("--------------end-------------")
 
 

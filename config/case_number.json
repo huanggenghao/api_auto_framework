@@ -2,9 +2,17 @@
 
 "login_url": "https://dpt-cn-dev.ugreeniot.com/app/user/login",
 
+"jp_login":"https://api-jp.ugreeniot.com/app/user/login",
+
+ "jp_register":"https://api-jp.ugreeniot.com/app/user/register",
+
 "register_url":"https://dpt-cn-dev.ugreeniot.com/app/user/register",
 
  "code_url":"https://dpt-cn-dev.ugreeniot.com/app/code/get",
+
+ "Jp_code_get":"https://api-jp.ugreeniot.com/app/code/get",
+
+  "exchange_country_list": "https://api-eu.ugreeniot.com/app/country/list",
 
 "method": "POST",
 "casedata":
@@ -40,7 +48,7 @@
       "phoneCode": "86",
       "code": "123456"
 }}],
- [{"caseNo": "05"},{"caseName": "错误验证码注册"},{"reqParam": {
+ [{"caseNo": "05"},{"caseName": "空验证码注册"},{"reqParam": {
       "account": "13417156637",
       "password": "abcd12345",
       "merchantId":"100000000000000000",
@@ -64,6 +72,65 @@
   [{"caseNo": "08"},{"caseName": "手机重复获取验证码"},{"reqParam": {
       "type": "REGISTER",
     "account": "13417156637",
+    "lang":"zh_CN",
+   "merchantId": "100000000000000000"
+}}],
+[{"caseNo": "09"},{"caseName": "正常的邮箱密码登陆"},{"reqParam": {
+      "account": "2293557380@qq.com",
+      "password": "abcd1234",
+      "merchantId":"100000000000000000"
+}}],
+  [{"caseNo": "10"},{"caseName": "切换国家列表"},{"reqParam": {
+      "blurry": "日本"
+
+}}],
+    [{"caseNo": "11"},{"caseName": "验证错误验证码注册邮箱"},{"reqParam": {
+      "account": "1208315069@qq.com",
+      "password": "abcd1234",
+      "merchantId":"100000000000000000",
+      "code": "123456"
+
+}}],
+   [{"caseNo": "12"},{"caseName": "验证正常获取邮箱验证码"},{"reqParam": {
+      "account": "864069148@qq.com",
+      "lang":"zh_CN",
+      "merchantId":"100000000000000000",
+     "type": "REGISTER"
+   }}],
+   [{"caseNo": "13"},{"caseName": "验证已注册邮箱重新注册"},{"reqParam": {
+      "account": "2293557380@qq.com",
+      "lang":"zh_CN",
+      "merchantId":"100000000000000000",
+     "type": "REGISTER"
+   }}],
+    [{"caseNo": "14"},{"caseName": "验证获取验证码已达上线"},{"reqParam": {
+      "account": "1208315069@qq.com",
+      "lang":"zh_CN",
+      "merchantId":"100000000000000000",
+     "type": "REGISTER"
+   }}],
+
+  [{"caseNo": "15"},{"caseName": "邮箱重复获取验证码"},{"reqParam": {
+      "type": "REGISTER",
+    "account": "864069148@qq.com",
+    "lang":"zh_CN",
+   "merchantId": "100000000000000000"
+}}],
+      [{"caseNo": "16"},{"caseName": "重置密码界面确认邮箱是否已注册"},{"reqParam": {
+      "type": "PWD_RESET",
+    "account": "864069148@qq.com",
+    "lang":"zh_CN",
+   "merchantId": "100000000000000000"
+}}],
+    [{"caseNo": "17"},{"caseName": "重置密码界面正常获取验证码"},{"reqParam": {
+      "type": "PWD_RESET",
+    "account": "864069148@qq.com",
+    "lang":"zh_CN",
+   "merchantId": "100000000000000000"
+}}],
+    [{"caseNo": "18"},{"caseName": "重置密码界面邮箱重复获取验证码"},{"reqParam": {
+      "type": "PWD_RESET",
+    "account": "864069148@qq.com",
     "lang":"zh_CN",
    "merchantId": "100000000000000000"
 }}]
