@@ -2,7 +2,7 @@
 
 # -*- coding: utf-8 -*-
 
-# @Time : 2024/04/11
+# @Time : 2024/07/26
 
 # @Author : ben
 
@@ -11,7 +11,9 @@ import os
 
 read_yaml_path  = os.path.dirname(os.path.realpath(__file__))
 
-readyamlPath = os.path.join(read_yaml_path, "case_number.json")
+readyamlPath = os.path.join(read_yaml_path, "register_login.json")
+
+MinePath = os.path.join(read_yaml_path, "Mine.json")
 
 def read_json_file(file_path):
 
@@ -23,14 +25,13 @@ def read_json_file(file_path):
 
 
 
-
-
-
-
 if __name__ == '__main__':
 
    data1 = read_json_file(readyamlPath)
+   data2 = read_json_file(MinePath)
 
-   print(data1['casedata'][0][2]['reqParam'])
+   # print(data1['casedata'][0][2]['reqParam'])
+   print(data2['casedata'][0][2]['reqParam'])
+
    # print(data1['headers'])
-   print(data1['url'])
+   # print(data1['url'])

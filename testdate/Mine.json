@@ -1,0 +1,41 @@
+{
+
+"user_update_url": "https://dpt-cn-dev.ugreeniot.com/app/user/update",
+
+
+
+"method": "POST",
+"casedata":
+
+[
+
+[{"caseNo": "01"},{"caseName": "更新用户昵称"},{"reqParam": {
+      "name": "13570368266"
+
+}}],
+[{"caseNo": "02"},{"caseName": "更新用户昵称为空"},{"reqParam": {
+      "name": ""
+
+}}],
+ [{"caseNo": "03"},{"caseName": "更新用户昵称为1"},{"reqParam": {
+      "name": "1"
+
+}}],
+   [{"caseNo": "04"},{"caseName": "更新用户昵称超过30个字符"},{"reqParam": {
+      "name": "11111111111111111111111111111111111"
+
+}}],
+   [{"caseNo": "05"},{"caseName": "更新用户头像"},{"reqParam": {
+      "avatar": "https://dpttest.ugreeniot.com/image/976726678281510912_avatar.png"
+
+}}],
+    [{"caseNo": "06"},{"caseName": "更新用户头像为空"},{"reqParam": {
+      "avatar": ""
+
+}}],
+    [{"caseNo": "07"},{"caseName": "更新用户头像为空"},{"reqParam": {
+      "avatar": "boolean"
+
+}}]
+]
+}

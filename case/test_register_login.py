@@ -12,7 +12,8 @@ from ddt import ddt
 from case.login import Jenkins
 from case.register import register_code_fail, register_code_null, register_phone_repeat, repeat_code, \
     Jp_register_code_fail, Jp_get_email_code, Jp_email_repeat, Jp_email_maxtime, email_repeat_code, \
-    email_pwd_reset_isregister
+    email_pwd_reset_isregister, email_pwd_reset_get_code, email_pwd_reset_repeat_code, \
+    pwd_reset_phone_isregister, pwd_reset_get_code, pwd_reset_repeat_code
 from common.logger import Log
 
 
@@ -187,7 +188,7 @@ class TestJenkins(unittest.TestCase):
         self.log.info("--------------end-------------")
 
     def test_email_pwd_reset_isregister(self):
-        '''重复获取邮箱验证码'''
+        '''未注册的邮箱重置密码'''
         self.log.info("--------------start-------------")
         r2 = email_pwd_reset_isregister()
         self.log.info("先进入重置密码界面")
@@ -195,6 +196,58 @@ class TestJenkins(unittest.TestCase):
         self.log.info("点击获取验证码按钮")
         self.assertEqual(str(r2), "40008",msg='测试用例不通过')  # 拿结果断言
         self.log.info("--------------end-------------")
+
+    def test_email_pwd_reset_get_code(self):
+        '''验证正常获取邮箱验证码'''
+        self.log.info("--------------start-------------")
+        r2 = email_pwd_reset_get_code()
+        self.log.info("先输入已注册的邮箱")
+        self.log.info("点击获取验证码按钮")
+        self.assertEqual(r2, "Success！", msg='邮箱未注册测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_email_pwd_reset_repeat_code(self):
+        '''验证重置密码界面重复获取邮箱验证码'''
+        self.log.info("--------------start-------------")
+        r2 = email_pwd_reset_repeat_code()
+        r2 = email_pwd_reset_repeat_code()
+        self.log.info("先输入未注册的邮箱")
+        self.log.info("点击获取验证码按钮")
+        self.log.info("再次点击获取验证码按钮")
+        self.assertEqual(str(r2), "40032", msg='邮箱可以重复获取验证码测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_pwd_reset_phone_isregister(self):
+        '''未注册的手机号码重置密码'''
+        self.log.info("--------------start-------------")
+        r2 = pwd_reset_phone_isregister()
+        self.log.info("先进入重置密码界面")
+        self.log.info("输入未注册的邮箱")
+        self.log.info("点击获取验证码按钮")
+        self.assertEqual(str(r2), "40008",msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+
+    def test_pwd_reset_get_code(self):
+        '''重置密码界面正常获取手机验证码'''
+        self.log.info("--------------start-------------")
+        r2 = pwd_reset_get_code()
+        self.log.info("先输入已注册的手机号码")
+        self.log.info("点击获取验证码按钮")
+        self.assertEqual(r2, "Success！", msg='手机号码未注册测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_pwd_reset_repeat_code(self):
+        '''验证重置密码界面重复获取手机验证码'''
+        self.log.info("--------------start-------------")
+        r2 = pwd_reset_repeat_code()
+        r2 = pwd_reset_repeat_code()
+        self.log.info("先输入已注册的手机号码")
+        self.log.info("点击获取验证码按钮")
+        self.log.info("再次点击获取验证码按钮")
+        self.assertEqual(str(r2), "40032", msg='邮箱可以重复获取验证码测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
 
 
 

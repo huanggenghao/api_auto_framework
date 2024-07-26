@@ -124,13 +124,31 @@
 }}],
     [{"caseNo": "17"},{"caseName": "重置密码界面正常获取验证码"},{"reqParam": {
       "type": "PWD_RESET",
-    "account": "864069148@qq.com",
+    "account": "877649270@qq.com",
     "lang":"zh_CN",
    "merchantId": "100000000000000000"
 }}],
     [{"caseNo": "18"},{"caseName": "重置密码界面邮箱重复获取验证码"},{"reqParam": {
       "type": "PWD_RESET",
-    "account": "864069148@qq.com",
+    "account": "877649270@qq.com",
+    "lang":"zh_CN",
+   "merchantId": "100000000000000000"
+}}],
+        [{"caseNo": "19"},{"caseName": "验证未注册手机号码重置密码"},{"reqParam": {
+      "type": "PWD_RESET",
+    "account": "13417156637",
+    "lang":"zh_CN",
+   "merchantId": "100000000000000000"
+}}],
+    [{"caseNo": "20"},{"caseName": "重置密码界面正常获取手机验证码"},{"reqParam": {
+      "type": "PWD_RESET",
+    "account": "15992213991",
+    "lang":"zh_CN",
+   "merchantId": "100000000000000000"
+}}],
+    [{"caseNo": "21"},{"caseName": "重置密码界面手机重复获取验证码"},{"reqParam": {
+      "type": "PWD_RESET",
+    "account": "15992213991",
     "lang":"zh_CN",
    "merchantId": "100000000000000000"
 }}]

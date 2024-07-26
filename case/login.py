@@ -5,12 +5,11 @@
 
 import requests
 from common.logger import Log
-from config.read_json_file import read_json_file
+from testdate.read_json_file import read_json_file
 # 禁用安全请求警告
 import urllib3
-from common.get_token import get_token
 
-from config.read_json_file import readyamlPath
+from testdate.read_json_file import readyamlPath
 
 urllib3.disable_warnings()
 import warnings

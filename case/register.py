@@ -1,6 +1,6 @@
 import requests
 
-from config.read_json_file import read_json_file, readyamlPath
+from testdate.read_json_file import read_json_file, readyamlPath
 
 def register_code_fail():
     register_url = read_json_file(readyamlPath)['register_url']
@@ -176,10 +176,106 @@ def email_pwd_reset_isregister():
         return response.json()['code']
     else:
 
-        return f'该邮箱未注册{response.status_code}'
+        return f'该邮箱已注册{response.status_code}'
     # print(response.json())
     #
     # print(response.json()['code'])
+
+def email_pwd_reset_get_code():
+
+
+    register_url = read_json_file(readyamlPath)['Jp_code_get']
+
+    body = read_json_file(readyamlPath)['casedata'][16][2]['reqParam']
+
+    response = requests.post(url=register_url, json=body)
+
+    if response.json()['tip'] == 'Success！':
+
+        return response.json()['tip']
+    else:
+
+        return f'The code did not meet expectations{response.status_code}'
+    # print(response.json())
+    #
+    # print(response.json()['code'])
+
+def email_pwd_reset_repeat_code():
+
+
+    register_url = read_json_file(readyamlPath)['Jp_code_get']
+
+    body = read_json_file(readyamlPath)['casedata'][17][2]['reqParam']
+
+    response = requests.post(url=register_url, json=body)
+
+    if response.json()['code'] == 40032:
+
+        return response.json()['code']
+    else:
+
+        return f'获取验证码时间不符合限制1分钟{response.status_code}'
+    # print(response.json())
+    #
+    # print(response.json()['code'])
+
+def pwd_reset_phone_isregister():
+
+
+    pwd_reset_url = read_json_file(readyamlPath)['code_url']
+
+    body = read_json_file(readyamlPath)['casedata'][18][2]['reqParam']
+
+    response = requests.post(url=pwd_reset_url, json=body)
+
+    if response.json()['code'] == 40008:
+
+        return response.json()['code']
+    else:
+
+        return f'该邮箱已注册{response.status_code}'
+    # print(response.json())
+    #
+    # print(response.json()['code'])
+
+def pwd_reset_get_code():
+
+
+    pwd_reset_url = read_json_file(readyamlPath)['code_url']
+
+    body = read_json_file(readyamlPath)['casedata'][19][2]['reqParam']
+
+    response = requests.post(url=pwd_reset_url, json=body)
+
+    if response.json()['tip'] == 'Success！':
+
+        return response.json()['tip']
+    else:
+
+        return f'The code did not meet expectations{response.status_code}'
+    # print(response.json())
+    #
+    # print(response.json()['code'])
+
+def pwd_reset_repeat_code():
+
+
+    pwd_reset_url = read_json_file(readyamlPath)['code_url']
+
+    body = read_json_file(readyamlPath)['casedata'][20][2]['reqParam']
+
+    response = requests.post(url=pwd_reset_url, json=body)
+
+    if response.json()['code'] == 40032:
+
+        return response.json()['code']
+    else:
+
+        return f'获取验证码时间不符合限制1分钟{response.status_code}'
+    # print(response.json())
+    #
+    # print(response.json()['code'])
+
 
 
 
@@ -198,4 +294,5 @@ if __name__ == "__main__":
     # email_repeat = Jp_email_repeat()
     # email_code_maxtime = Jp_email_maxtime()
     # email_repeat_code = email_repeat_code()
-    email_pwd_reset = email_pwd_reset_isregister()
+    # email_pwd_reset = email_pwd_reset_isregister()
+    email_pwd_reset_get_code = email_pwd_reset_get_code()
