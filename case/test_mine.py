@@ -1,3 +1,11 @@
+# !/usr/bin/env python
+
+# -*- coding: utf-8 -*-
+
+# @Time : 2024/07/26
+
+# @Author : ben
+
 import unittest
 import warnings
 
@@ -73,7 +81,7 @@ class TestJenkins(unittest.TestCase):
     def test_update_user_avatar_null(self):
         '''验证修改用户头像为默认头像'''
         self.log.info("--------------start-------------")
-        r2 = self.jenkins.update_user_avatar_success()
+        r2 = self.jenkins.update_user_avatar_null()
         self.log.info("登陆手机账号15992213991")
         self.log.info("切换到个人中心")
         self.log.info("修改用户头像为空")
@@ -81,14 +89,58 @@ class TestJenkins(unittest.TestCase):
         self.assertEqual(r2, "Success", msg='测试用例不通过')  # 拿结果断言
         self.log.info("--------------end-------------")
 
-    def test_update_user_avatar_null(self):
-        '''验证修改用户头像为默认头像'''
+    def test_update_user_avatar_third(self):
+        '''验证修改用户昵称为30个字符'''
         self.log.info("--------------start-------------")
-        r2 = self.jenkins.update_user_avatar_success()
+        r2 = self.jenkins.update_user_avatar_third()
         self.log.info("登陆手机账号15992213991")
         self.log.info("切换到个人中心")
-        self.log.info("修改用户头像为空")
+        self.log.info("修改用户昵称刚好30个字符")
         self.log.info("点击确定按钮")
         self.assertEqual(r2, "Success", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_push_switch_list(self):
+        '''验证获取推送开关列表默认状态'''
+        self.log.info("--------------start-------------")
+        r2 = self.jenkins.push_switch_list()
+        self.log.info("登陆手机账号15992213991")
+        self.log.info("切换我的")
+        self.log.info("进入消息设置界面")
+        self.log.info("查看消息设置默认值")
+        self.assertEqual(r2, "Success！", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_push_switch_update(self):
+        '''设备推送开关为开'''
+        self.log.info("--------------start-------------")
+        r2 = self.jenkins.push_switch_update()
+        self.log.info("登陆手机账号15992213991")
+        self.log.info("切换我的")
+        self.log.info("进入消息设置界面")
+        self.log.info("设置推送开关为开")
+        self.assertEqual(r2, "Success！", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_push_switch_update_01(self):
+        '''设置设备分享为为关'''
+        self.log.info("--------------start-------------")
+        r2 = self.jenkins.push_switch_update_01()
+        self.log.info("登陆手机账号15992213991")
+        self.log.info("切换我的")
+        self.log.info("进入消息设置界面")
+        self.log.info("设置设备分享为关")
+        self.assertEqual(r2, "Success！", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_push_switch_update_02(self):
+        '''设置系统通知为关'''
+        self.log.info("--------------start-------------")
+        r2 = self.jenkins.push_switch_update_02()
+        self.log.info("登陆手机账号15992213991")
+        self.log.info("切换我的")
+        self.log.info("进入消息设置界面")
+        self.log.info("设置系统通知为关")
+        self.assertEqual(r2, "Success！", msg='测试用例不通过')  # 拿结果断言
         self.log.info("--------------end-------------")
 

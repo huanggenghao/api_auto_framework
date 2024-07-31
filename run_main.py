@@ -1,3 +1,10 @@
+# !/usr/bin/env python
+
+# -*- coding: utf-8 -*-
+
+# @Time : 2024/07/23
+
+# @Author : huanggenghao
 # 3.导入模块
 import os
 import unittest
@@ -34,7 +41,7 @@ def run_case(all_case, reportName="report"):
     report_abspath = os.path.join(report_path, now + "result.html")
     print("test report path:%s" % report_abspath)
     fp = open(report_abspath, "wb")
-    runner = HTMLTestRunner.HTMLTestRunner(stream=fp, title="接口自动化测试demo", description="各位好，这是黄耿豪自测用例执行情况")
+    runner = HTMLTestRunner.HTMLTestRunner(stream=fp, title="接口自动化测试", description="各位好，这是黄耿豪自测用例执行情况")
     # 调用add_case函数fanhuiozh
     runner.run(all_case)
     fp.close()

@@ -2,6 +2,9 @@
 
 "user_update_url": "https://dpt-cn-dev.ugreeniot.com/app/user/update",
 
+"push_switch_list": "https://dpt-cn-dev.ugreeniot.com/msg/push/switch/list",
+
+"push_switch_update":"https://dpt-cn-dev.ugreeniot.com/msg/push/switch/update",
 
 
 "method": "POST",
@@ -33,9 +36,23 @@
       "avatar": ""
 
 }}],
-    [{"caseNo": "07"},{"caseName": "更新用户头像为空"},{"reqParam": {
-      "avatar": "boolean"
+    [{"caseNo": "07"},{"caseName": "更新用户昵称等于30个字符"},{"reqParam": {
+      "name": "我生死狙击1111111&^%$#@!*()*^%%$#@g"
 
-}}]
+}}],
+   [{"caseNo": "08"},{"caseName": "检查消息设置默认值"},{"reqParam": {
+  }}],
+  [{"caseNo": "09"},{"caseName": "消息设置界面设置设备推送为开"},{"reqParam": {
+    "switchId": "978451238196674560",
+    "switchStatus": "1"
+  }}],
+   [{"caseNo": "10"},{"caseName": "消息设置界面设置设备推送为关"},{"reqParam": {
+        "switchId": "978451238205063168",
+    "switchStatus": "0"
+  }}],
+   [{"caseNo": "11"},{"caseName": "消息设置界面设置设备推送为关"},{"reqParam": {
+        "switchId": "978451238209257472",
+    "switchStatus": "0"
+  }}]
 ]
 }
