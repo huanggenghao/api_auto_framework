@@ -6,6 +6,8 @@
 
 "push_switch_update":"https://dpt-cn-dev.ugreeniot.com/msg/push/switch/update",
 
+ "check_version_update": "https://dpt-cn-dev.ugreeniot.com/app/v3/application/app/check",
+
 
 "method": "POST",
 "casedata":
@@ -53,6 +55,66 @@
    [{"caseNo": "11"},{"caseName": "消息设置界面设置设备推送为关"},{"reqParam": {
         "switchId": "978451238209257472",
     "switchStatus": "0"
+  }}],
+     [{"caseNo": "12"},{"caseName": "检验app中文下检测安卓app升级"},{"reqParam": {
+        "versionNum": 7,
+    "languageCode": "zh_CN",
+       "platform": 1
+  }}],
+  [{"caseNo": "13"},{"caseName": "检验app中文下相同versioncode检测安卓app升级"},{"reqParam": {
+        "versionNum": 17,
+    "languageCode": "zh_CN",
+       "platform": 1
+  }}],
+   [{"caseNo": "14"},{"caseName": "检验app中文下检测安卓app版本异常"},{"reqParam": {
+        "versionNum": "a",
+    "languageCodo": "zh_CN",
+       "platform": 1
+  }}],
+     [{"caseNo": "15"},{"caseName": "检验app英语下下检测安卓app升级"},{"reqParam": {
+        "versionNum": 7,
+    "languageCodo": "en_US",
+       "platform": 1
+  }}],
+   [{"caseNo": "16"},{"caseName": "检验app中文下相同versioncode检测安卓app升级"},{"reqParam": {
+        "versionNum": 17,
+    "languageCode": "en_US",
+       "platform": 1
+  }}],
+   [{"caseNo": "17"},{"caseName": "检验app中文下检测安卓app版本异常"},{"reqParam": {
+        "versionNum": "a",
+    "languageCodo": "en_US",
+       "platform": 1
+  }}],
+   [{"caseNo": "18"},{"caseName": "检验app中文下检测ios app升级"},{"reqParam": {
+        "versionNum": 7,
+    "languageCode": "zh_CN",
+       "platform": 2
+  }}],
+  [{"caseNo": "19"},{"caseName": "检验app中文下相同versioncode检测苹果app升级"},{"reqParam": {
+        "versionNum": 17,
+    "languageCode": "zh_CN",
+       "platform": 2
+  }}],
+   [{"caseNo": "20"},{"caseName": "检验app中文下检测苹果app版本异常"},{"reqParam": {
+        "versionNum": "a",
+    "languageCodo": "zh_CN",
+       "platform": 2
+  }}],
+     [{"caseNo": "21"},{"caseName": "检验app英语下下检测苹果app升级"},{"reqParam": {
+        "versionNum": 7,
+    "languageCodo": "en_US",
+       "platform": 2
+  }}],
+   [{"caseNo": "22"},{"caseName": "检验app英文下相同versioncode检测苹果app升级"},{"reqParam": {
+        "versionNum": 17,
+    "languageCode": "en_US",
+       "platform": 2
+  }}],
+   [{"caseNo": "23"},{"caseName": "检验app英文下检测苹果app版本异常"},{"reqParam": {
+        "versionNum": "a",
+    "languageCodo": "en_US",
+       "platform": 2
   }}]
 ]
 }

@@ -144,3 +144,142 @@ class TestJenkins(unittest.TestCase):
         self.assertEqual(r2, "Success！", msg='测试用例不通过')  # 拿结果断言
         self.log.info("--------------end-------------")
 
+    def test_check_version_update_android_china(self):
+        '''检查安卓处于中文下检测到版本更新'''
+        self.log.info("--------------start-------------")
+        r2 = self.jenkins.check_version_update_android_china()
+        self.log.info("登陆手机账号15992213991")
+        self.log.info("切换我的")
+        self.log.info("进入关于界面")
+        self.log.info("点击APP版本")
+        self.assertEqual(r2, "Success！", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_check_version_update_android_china_invail(self):
+        '''检查安卓处于中文下相同的versioncode检测不到新版本'''
+        self.log.info("--------------start-------------")
+        r2 = self.jenkins.check_version_update_android_china_invail()
+        self.log.info("登陆手机账号15992213991")
+        self.log.info("切换我的")
+        self.log.info("进入关于界面")
+        self.log.info("点击APP版本")
+        self.assertEqual(r2, "当前版本已经是最新！", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_check_version_update_android_china_error(self):
+        '''检查安卓处于中文下应用版本比较异常'''
+        self.log.info("--------------start-------------")
+        r2 = self.jenkins.check_version_update_android_china_error()
+        self.log.info("登陆手机账号15992213991")
+        self.log.info("切换我的")
+        self.log.info("进入关于界面")
+        self.log.info("点击APP版本")
+        self.assertEqual(r2, "应用版本比较异常！", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_check_version_update_android_english(self):
+        '''检查安卓处于英文下检测到版本更新'''
+        self.log.info("--------------start-------------")
+        r2 = self.jenkins.check_version_update_android_english()
+        self.log.info("登陆手机账号15992213991")
+        self.log.info("切换我的")
+        self.log.info("切换成英语")
+        self.log.info("进入关于界面")
+        self.log.info("点击APP版本")
+        self.assertEqual(r2, "Success！", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_check_version_update_android_china_invail(self):
+        '''检查安卓处于英文下相同的versioncode检测不到新版本'''
+        self.log.info("--------------start-------------")
+        r2 = self.jenkins.check_version_update_android_english_invail()
+        self.log.info("登陆手机账号15992213991")
+        self.log.info("切换我的")
+        self.log.info("切换成英语")
+        self.log.info("进入关于界面")
+        self.log.info("点击APP版本")
+        self.assertEqual(r2, "当前版本已经是最新！", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_check_version_update_android_china_error(self):
+        '''检查安卓处于英文下应用版本比较异常'''
+        self.log.info("--------------start-------------")
+        r2 = self.jenkins.check_version_update_android_english_error()
+        self.log.info("登陆手机账号15992213991")
+        self.log.info("切换我的")
+        self.log.info("切换成英语")
+        self.log.info("进入关于界面")
+        self.log.info("点击APP版本")
+        self.assertEqual(r2, "应用版本比较异常！", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+
+    def test_check_version_update_ios_china(self):
+        '''检查苹果处于中文下检测到版本更新'''
+        self.log.info("--------------start-------------")
+        r2 = self.jenkins.check_version_update_ios_china()
+        self.log.info("登陆手机账号15992213991")
+        self.log.info("切换我的")
+        self.log.info("进入关于界面")
+        self.log.info("点击APP版本")
+        self.assertEqual(r2, "Success！", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_check_version_update_ios_china_invail(self):
+        '''检查苹果处于中文下相同的versioncode检测不到新版本'''
+        self.log.info("--------------start-------------")
+        r2 = self.jenkins.check_version_update_ios_china_invail()
+        self.log.info("登陆手机账号15992213991")
+        self.log.info("切换我的")
+        self.log.info("进入关于界面")
+        self.log.info("点击APP版本")
+        self.assertEqual(r2, "当前版本已经是最新！", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_check_version_update_ios_china_error(self):
+        '''检查苹果处于中文下应用版本比较异常'''
+        self.log.info("--------------start-------------")
+        r2 = self.jenkins.check_version_update_ios_china_error()
+        self.log.info("登陆手机账号15992213991")
+        self.log.info("切换我的")
+        self.log.info("进入关于界面")
+        self.log.info("点击APP版本")
+        self.assertEqual(r2, "应用版本比较异常！", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_check_version_update_ios_english(self):
+        '''检查苹果处于英文下检测到版本更新'''
+        self.log.info("--------------start-------------")
+        r2 = self.jenkins.check_version_update_ios_english()
+        self.log.info("登陆手机账号15992213991")
+        self.log.info("切换我的")
+        self.log.info("切换成英语")
+        self.log.info("进入关于界面")
+        self.log.info("点击APP版本")
+        self.assertEqual(r2, "Success！", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_check_version_update_ios_china_invail(self):
+        '''检查苹果处于英文下相同的versioncode检测不到新版本'''
+        self.log.info("--------------start-------------")
+        r2 = self.jenkins.check_version_update_ios_english_invail()
+        self.log.info("登陆手机账号15992213991")
+        self.log.info("切换我的")
+        self.log.info("切换成英语")
+        self.log.info("进入关于界面")
+        self.log.info("点击APP版本")
+        self.assertEqual(r2, "当前版本已经是最新！", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+
+    def test_check_version_update_ios_china_error(self):
+        '''检查苹果处于英文下应用版本比较异常'''
+        self.log.info("--------------start-------------")
+        r2 = self.jenkins.check_version_update_ios_english_error()
+        self.log.info("登陆手机账号15992213991")
+        self.log.info("切换我的")
+        self.log.info("切换成英语")
+        self.log.info("进入关于界面")
+        self.log.info("点击APP版本")
+        self.assertEqual(r2, "应用版本比较异常！", msg='测试用例不通过')  # 拿结果断言
+        self.log.info("--------------end-------------")
+

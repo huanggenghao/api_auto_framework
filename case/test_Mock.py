@@ -25,7 +25,7 @@ class TestUserRegistrationFlow(unittest.TestCase):
         get_code_params = {
             "merchantId": self.merchantId,
             "account": self.account,
-            "type": operation_type,  # 注册验证码
+            "type": operation_type,  # 获取验证码类型
             "lang": self.lang,
             # "uuid": self.uuid
         }
@@ -109,12 +109,11 @@ class TestUserRegistrationFlow(unittest.TestCase):
             user_logoff_url_data = user_logoff_url_response.json()
             self.assertIn("message", user_logoff_url_data, "No logoff account success  in response")
         elif operation_type == 'LOGIN':
-            user_LOGIN_url = read_json_file(readyamlPath)['user_logoff']
+            user_LOGIN_url = read_json_file(readyamlPath)['login_code']
             LOGIN_payload = {
                 "merchantId": self.merchantId,
                 "account": self.account,
-                "code": verification_code,
-                "password": self.password
+                "code": verification_code
             }
 
             # 模拟登陆账号接口的返回值

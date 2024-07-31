@@ -258,8 +258,260 @@ class Jenkins():
             return f'设置设备推送开关为开{response.json()}'
         # print(response.json())
 
+    def check_version_update_android_china(self):
+
+        access_token = get_token()
+
+        base_url = read_json_file(MinePath)['check_version_update']
+        headers ={
+            "Content-Type": "application/json",
+            "Authorization": "{}".format(access_token)
+        }
+        body = read_json_file(MinePath)['casedata'][11][2]['reqParam']
+        response = self.s.post(url = base_url,
+                      json= body,headers=headers)
+
+        if response.json()['tip'] == 'Success！' :
+
+            return response.json()['tip']
+        else:
+
+            return f'设置设备推送开关为开{response.json()}'
+        # print(response.json())
+
+    def check_version_update_android_china_invail(self):
+
+        access_token = get_token()
+
+        base_url = read_json_file(MinePath)['check_version_update']
+        headers ={
+            "Content-Type": "application/json",
+            "Authorization": "{}".format(access_token)
+        }
+        body = read_json_file(MinePath)['casedata'][12][2]['reqParam']
+        response = self.s.post(url = base_url,
+                      json= body,headers=headers)
+
+        if response.json()['tip'] == '当前版本已经是最新！' :
+
+            return response.json()['tip']
+        else:
+
+            return f'当前版本检测存在问题{response.json()}'
+        # print(response.json())
+
+    def check_version_update_android_china_error(self):
+
+        access_token = get_token()
+
+        base_url = read_json_file(MinePath)['check_version_update']
+        headers ={
+            "Content-Type": "application/json",
+            "Authorization": "{}".format(access_token)
+        }
+        body = read_json_file(MinePath)['casedata'][13][2]['reqParam']
+        response = self.s.post(url = base_url,
+                      json= body,headers=headers)
+
+        if response.json()['tip'] == '应用版本比较异常！' :
+
+            return response.json()['tip']
+        else:
+
+            return f'当前版本检测存在问题{response.json()}'
+        # print(response.json())
+
+    def check_version_update_android_english(self):
+
+        access_token = get_token()
+
+        base_url = read_json_file(MinePath)['check_version_update']
+        headers ={
+            "Content-Type": "application/json",
+            "Authorization": "{}".format(access_token)
+        }
+        body = read_json_file(MinePath)['casedata'][14][2]['reqParam']
+        response = self.s.post(url = base_url,
+                      json= body,headers=headers)
+
+        if response.json()['tip'] == 'Success！' :
+
+            return response.json()['tip']
+        else:
+
+            return f'设置设备推送开关为开{response.json()}'
+        # print(response.json())
+
+    def check_version_update_android_english_invail(self):
+
+        access_token = get_token()
+
+        base_url = read_json_file(MinePath)['check_version_update']
+        headers ={
+            "Content-Type": "application/json",
+            "Authorization": "{}".format(access_token)
+        }
+        body = read_json_file(MinePath)['casedata'][15][2]['reqParam']
+        response = self.s.post(url = base_url,
+                      json= body,headers=headers)
+
+        if response.json()['tip'] == '当前版本已经是最新！' :
+
+            return response.json()['tip']
+        else:
+
+            return f'当前版本检测存在问题{response.json()}'
+        # print(response.json())
+
+    def check_version_update_android_english_error(self):
+
+        access_token = get_token()
+
+        base_url = read_json_file(MinePath)['check_version_update']
+        headers ={
+            "Content-Type": "application/json",
+            "Authorization": "{}".format(access_token)
+        }
+        body = read_json_file(MinePath)['casedata'][16][2]['reqParam']
+        response = self.s.post(url = base_url,
+                      json= body,headers=headers)
+
+        if response.json()['tip'] == '应用版本比较异常！' :
+
+            return response.json()['tip']
+        else:
+
+            return f'当前版本检测存在问题{response.json()}'
+        # print(response.json())
+
+    def check_version_update_ios_china(self):
+
+        access_token = get_token()
+
+        base_url = read_json_file(MinePath)['check_version_update']
+        headers ={
+            "Content-Type": "application/json",
+            "Authorization": "{}".format(access_token)
+        }
+        body = read_json_file(MinePath)['casedata'][17][2]['reqParam']
+        response = self.s.post(url = base_url,
+                      json= body,headers=headers)
+
+        if response.json()['tip'] == 'Success！' :
+
+            return response.json()['tip']
+        else:
+
+            return f'设置设备推送开关为开{response.json()}'
+        # print(response.json())
+
+    def check_version_update_ios_china_invail(self):
+
+        access_token = get_token()
+
+        base_url = read_json_file(MinePath)['check_version_update']
+        headers ={
+            "Content-Type": "application/json",
+            "Authorization": "{}".format(access_token)
+        }
+        body = read_json_file(MinePath)['casedata'][18][2]['reqParam']
+        response = self.s.post(url = base_url,
+                      json= body,headers=headers)
+
+        if response.json()['tip'] == '当前版本已经是最新！' :
+
+            return response.json()['tip']
+        else:
+
+            return f'当前版本检测存在问题{response.json()}'
+        # print(response.json())
+
+    def check_version_update_ios_china_error(self):
+
+        access_token = get_token()
+
+        base_url = read_json_file(MinePath)['check_version_update']
+        headers ={
+            "Content-Type": "application/json",
+            "Authorization": "{}".format(access_token)
+        }
+        body = read_json_file(MinePath)['casedata'][19][2]['reqParam']
+        response = self.s.post(url = base_url,
+                      json= body,headers=headers)
+
+        if response.json()['tip'] == '应用版本比较异常！' :
+
+            return response.json()['tip']
+        else:
+
+            return f'当前版本检测存在问题{response.json()}'
+        # print(response.json())
+
+    def check_version_update_ios_english(self):
+
+        access_token = get_token()
+
+        base_url = read_json_file(MinePath)['check_version_update']
+        headers ={
+            "Content-Type": "application/json",
+            "Authorization": "{}".format(access_token)
+        }
+        body = read_json_file(MinePath)['casedata'][20][2]['reqParam']
+        response = self.s.post(url = base_url,
+                      json= body,headers=headers)
+
+        if response.json()['tip'] == 'Success！' :
+
+            return response.json()['tip']
+        else:
+
+            return f'设置设备推送开关为开{response.json()}'
+        # print(response.json())
+
+    def check_version_update_ios_english_invail(self):
+
+        access_token = get_token()
+
+        base_url = read_json_file(MinePath)['check_version_update']
+        headers ={
+            "Content-Type": "application/json",
+            "Authorization": "{}".format(access_token)
+        }
+        body = read_json_file(MinePath)['casedata'][21][2]['reqParam']
+        response = self.s.post(url = base_url,
+                      json= body,headers=headers)
+
+        if response.json()['tip'] == '当前版本已经是最新！' :
+
+            return response.json()['tip']
+        else:
+
+            return f'当前版本检测存在问题{response.json()}'
+        # print(response.json())
+
+    def check_version_update_ios_english_error(self):
+
+        access_token = get_token()
+
+        base_url = read_json_file(MinePath)['check_version_update']
+        headers ={
+            "Content-Type": "application/json",
+            "Authorization": "{}".format(access_token)
+        }
+        body = read_json_file(MinePath)['casedata'][22][2]['reqParam']
+        response = self.s.post(url = base_url,
+                      json= body,headers=headers)
+
+        if response.json()['tip'] == '应用版本比较异常！' :
+
+            return response.json()['tip']
+        else:
+
+            return f'当前版本检测存在问题{response.json()}'
+        # print(response.json())
+
 
 
 if __name__ == "__main__":
      s = requests.session()
-     Jenkins(s).push_switch_update()
+     Jenkins(s).check_version_update_android_china_error()
