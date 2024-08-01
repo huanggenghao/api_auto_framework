@@ -17,6 +17,8 @@ MinePath = os.path.join(read_yaml_path, "Mine.json")
 
 earphonePath = os.path.join(read_yaml_path,"earphone.json")
 
+information_centerPath = os.path.join(read_yaml_path,"information_center.json")
+
 def read_json_file(file_path):
 
 
