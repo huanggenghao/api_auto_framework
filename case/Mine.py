@@ -4,7 +4,7 @@
 
 # @Time : 2024/07/26
 
-# @Author : ben
+# @Author : huanggenghao
 import requests
 
 from common.get_token import get_token
@@ -276,7 +276,7 @@ class Jenkins():
             return response.json()['tip']
         else:
 
-            return f'设置设备推送开关为开{response.json()}'
+            return f'检测不到版本，存在问题{response.json()}'
         # print(response.json())
 
     def check_version_update_android_china_invail(self):
@@ -297,7 +297,7 @@ class Jenkins():
             return response.json()['tip']
         else:
 
-            return f'当前版本检测存在问题{response.json()}'
+            return f'当前版本已是最新版本，不会有提示{response.json()}'
         # print(response.json())
 
     def check_version_update_android_china_error(self):
@@ -402,7 +402,7 @@ class Jenkins():
             return response.json()['tip']
         else:
 
-            return f'设置设备推送开关为开{response.json()}'
+            return f'检测不到新版本{response.json()}'
         # print(response.json())
 
     def check_version_update_ios_china_invail(self):
@@ -465,7 +465,7 @@ class Jenkins():
             return response.json()['tip']
         else:
 
-            return f'设置设备推送开关为开{response.json()}'
+            return f'检测不到新版本{response.json()}'
         # print(response.json())
 
     def check_version_update_ios_english_invail(self):
